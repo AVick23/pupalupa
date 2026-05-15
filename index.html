@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Сети и HTTP для бэкенда · Системная связка · Google Slides стиль</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <title>Сети и HTTP для бэкенда · Системная связка · Google Slides</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -13,250 +13,304 @@
         }
 
         body {
-            background: #f8f9fd;   /* чистый светлый фон, как у Google Slides */
-            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #f2f5f9;   /* мягкий воздушный фон */
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
             line-height: 1.5;
-            color: #1e2a3e;
+            color: #1a2c3e;
             scroll-behavior: smooth;
         }
 
-        /* контейнер-презентация: максимальная ширина, как слайд */
+        /* Презентация занимает почти всю ширину экрана — "больше" */
         .presentation {
-            max-width: 1280px;
+            max-width: 1600px;
             margin: 2rem auto;
-            padding: 0 1.5rem 4rem 1.5rem;
+            padding: 0 2rem 5rem 2rem;
+            width: 100%;
         }
 
-        /* каждый смысловой блок — как слайд */
+        /* Слайды — широкие, дышащие */
         .slide {
             background: #ffffff;
             border-radius: 2rem;
             margin-bottom: 2.5rem;
-            padding: 2.5rem 2.8rem;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.05);
-            transition: box-shadow 0.2s ease;
+            padding: 3rem 3.2rem;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.04);
+            transition: box-shadow 0.2s ease, transform 0.1s ease;
         }
 
         .slide:hover {
-            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.02);
+            box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.02);
         }
 
-        /* типографика google-style */
+        /* Типографика Google Slides — масштабная и чистая */
         h1 {
-            font-size: 3.2rem;
-            font-weight: 600;
+            font-size: 4rem;
+            font-weight: 700;
             letter-spacing: -0.02em;
-            background: linear-gradient(135deg, #1e2a3e 0%, #2c3e4e 100%);
+            background: linear-gradient(145deg, #1a2c3e 0%, #2c4f6e 100%);
             background-clip: text;
             -webkit-background-clip: text;
             color: transparent;
-            margin-bottom: 0.75rem;
+            margin-bottom: 1rem;
             line-height: 1.2;
         }
 
         .subhead {
-            font-size: 1.2rem;
-            color: #5f6c7a;
+            font-size: 1.4rem;
+            color: #4a6479;
             font-weight: 400;
-            border-left: 4px solid #8a9bae;
-            padding-left: 1rem;
-            margin-top: 0.25rem;
-            margin-bottom: 1.5rem;
+            border-left: 5px solid #7c9ec0;
+            padding-left: 1.2rem;
+            margin-top: 0.4rem;
+            margin-bottom: 1.8rem;
         }
 
         h2 {
-            font-size: 1.8rem;
-            font-weight: 500;
+            font-size: 2.2rem;
+            font-weight: 600;
             letter-spacing: -0.01em;
-            color: #0f2b3d;
-            margin-top: 0rem;
-            margin-bottom: 1.25rem;
+            color: #0f344c;
+            margin: 1.8rem 0 1rem 0;
+            border-left: 6px solid #2c7cb6;
+            padding-left: 1rem;
             display: inline-block;
-            background: linear-gradient(120deg, #eef2f9 0%, #ffffff 80%);
-            padding-right: 1rem;
+            background: linear-gradient(120deg, #f8faff 0%, #ffffff 90%);
+            padding-right: 1.2rem;
+            border-radius: 0 12px 12px 0;
         }
 
         h3 {
-            font-size: 1.3rem;
+            font-size: 1.6rem;
             font-weight: 600;
-            color: #1e4663;
-            margin: 1.5rem 0 0.75rem 0;
+            color: #1e5a7d;
+            margin: 1.8rem 0 1rem 0;
+            letter-spacing: -0.2px;
         }
 
         .tag {
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            color: #3c7e9c;
-            background: #eef3fc;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            color: #2c7cb6;
+            background: #eaf3fc;
             display: inline-block;
-            padding: 0.2rem 0.6rem;
-            border-radius: 20px;
-            margin-bottom: 0.8rem;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            margin-bottom: 1rem;
         }
 
-        /* акцентные таблицы и карточки */
+        /* Сетки для контента — широкие карточки */
         .status-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1rem;
-            margin: 1.5rem 0;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0 1.5rem;
         }
 
         .status-card {
-            background: #f8fafd;
-            border-radius: 1.25rem;
-            padding: 0.9rem 1.2rem;
-            border: 1px solid #eef2f8;
-            transition: all 0.1s ease;
+            background: #fafcff;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            border: 1px solid #eaf0f6;
+            transition: all 0.15s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .status-card:hover {
+            border-color: #cbddea;
+            background: #ffffff;
         }
 
         .status-code {
             font-family: 'Inter', monospace;
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: #106ebe;
-            background: #e9f0f9;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: #1a73e8;
+            background: #e8f0fe;
             display: inline-block;
-            padding: 0.2rem 0.6rem;
-            border-radius: 12px;
-            margin-bottom: 0.6rem;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            margin-bottom: 0.8rem;
         }
 
         .status-desc {
-            font-weight: 500;
+            font-weight: 600;
+            font-size: 1rem;
             margin-bottom: 0.4rem;
         }
 
         .status-note {
-            font-size: 0.85rem;
-            color: #5e6f8d;
+            font-size: 0.9rem;
+            color: #5f7f9e;
         }
 
         .grid-2col {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.8rem;
-            margin: 1.5rem 0;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
         }
 
         .info-panel {
-            background: #f7f9fc;
-            border-radius: 1.5rem;
-            padding: 1.4rem 1.6rem;
-            border-left: 4px solid #2b7e9e;
+            background: #f8fbfe;
+            border-radius: 1.6rem;
+            padding: 1.6rem 1.8rem;
+            border-left: 5px solid #2a86c7;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
         }
 
         .badge {
             background: #eef2fa;
-            color: #1f5e8c;
+            color: #1f689b;
             border-radius: 32px;
-            padding: 0.2rem 0.9rem;
-            font-size: 0.75rem;
+            padding: 0.2rem 1rem;
+            font-size: 0.8rem;
             font-weight: 600;
             display: inline-block;
-            margin-right: 0.5rem;
+            margin-right: 0.6rem;
         }
 
         hr {
-            margin: 1.5rem 0;
+            margin: 2rem 0;
             border: 0;
             height: 1px;
-            background: linear-gradient(90deg, #e2e8f0, transparent);
+            background: linear-gradient(90deg, #e2e9f2, #ffffff);
         }
 
         .checklist {
             background: #ffffff;
-            border-radius: 1.5rem;
-            padding: 1.5rem 2rem;
-            border: 1px solid #eef2f9;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border-radius: 1.8rem;
+            padding: 1.8rem 2.2rem;
+            border: 1px solid #eef2fc;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.02);
+            margin: 1.5rem 0;
+        }
+
+        .checklist ul {
+            list-style-type: none;
+            padding-left: 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem 1.8rem;
         }
 
         .checklist li {
             margin-bottom: 0.6rem;
-            font-weight: 450;
+            font-weight: 500;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .checklist li::before {
+            content: "✅";
+            font-size: 1rem;
+            margin-right: 0.6rem;
         }
 
         ul, ol {
-            padding-left: 1.4rem;
+            padding-left: 1.6rem;
             margin: 1rem 0;
-            color: #2c3f4f;
+            color: #2c4f6e;
         }
 
         li {
-            margin: 0.5rem 0;
+            margin: 0.6rem 0;
+            font-size: 1rem;
         }
 
         strong {
-            color: #1f6392;
-            font-weight: 600;
+            color: #1c6ea9;
+            font-weight: 700;
         }
 
         .quote-note {
-            background: #ecf7f0;
-            border-radius: 1.2rem;
-            padding: 1.2rem 1.6rem;
-            margin: 1.2rem 0;
-            border-left: 6px solid #2c9b6e;
-            font-style: normal;
+            background: #ecf5fa;
+            border-radius: 1.4rem;
+            padding: 1.4rem 2rem;
+            margin: 1.8rem 0;
+            border-left: 7px solid #3182b3;
+            font-size: 1.05rem;
             font-weight: 450;
         }
 
-        @media (max-width: 700px) {
+        @media (max-width: 900px) {
+            .presentation {
+                padding: 0 1rem 3rem 1rem;
+            }
             .slide {
-                padding: 1.5rem;
+                padding: 1.8rem;
             }
             h1 {
-                font-size: 2.2rem;
+                font-size: 2.6rem;
             }
             h2 {
-                font-size: 1.4rem;
+                font-size: 1.7rem;
+            }
+            h3 {
+                font-size: 1.3rem;
             }
             .grid-2col {
+                grid-template-columns: 1fr;
+            }
+            .checklist ul {
                 grid-template-columns: 1fr;
             }
         }
 
         .footer-note {
             text-align: center;
-            font-size: 0.8rem;
-            color: #8a99aa;
-            margin-top: 2rem;
-            border-top: 1px solid #e7edf4;
+            font-size: 0.85rem;
+            color: #7e95ad;
+            margin-top: 2.5rem;
+            border-top: 1px solid #e2ecf5;
             padding-top: 2rem;
         }
 
         .highlight {
-            background: #fef7e0;
+            background: #fef5e0;
             font-weight: 500;
-            padding: 0 0.2rem;
-            border-radius: 8px;
+            padding: 0.1rem 0.3rem;
+            border-radius: 10px;
+            color: #a86903;
+        }
+
+        code {
+            background: #eef3fc;
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', 'SF Mono', monospace;
+            font-size: 0.85rem;
+            color: #1c6ea9;
+        }
+
+        .big-list {
+            font-size: 1rem;
         }
     </style>
 </head>
 <body>
 <div class="presentation">
-    <!-- титульный слайд -->
+    <!-- ТИТУЛЬНЫЙ СЛАЙД — просторный -->
     <div class="slide">
-        <span class="tag">⚡️ системный подход · бэкенд-интервью</span>
+        <span class="tag">⚡ СИСТЕМНЫЙ ПОДХОД · БЭКЕНД-ИНТЕРВЬЮ</span>
         <h1>Сети и HTTP<br>для собеседования по бэкенду</h1>
         <div class="subhead">Системная связка: от DNS до идемпотентности — ментальная карта инженера</div>
         <div class="quote-note" style="background:#eef3fc; border-left-color:#3f83b5;">
             💡 «На собеседовании не спросят 7 уровней OSI ради цитаты. Спросят: «Почему POST не идемпотентен? Где искать тормоза?»
         </div>
-        <p style="margin-top: 1rem;">Лучшие дизайнеры Google переосмыслили лекцию: чистая сетка, воздух, акценты и никакого визуального шума.</p>
+        <p style="margin-top: 1.2rem; font-size: 1.05rem;">Лучшие дизайнеры Google переосмыслили лекцию: чистая сетка, воздух, акценты и никакого визуального шума. Максимальная ширина — для полного погружения.</p>
     </div>
 
-    <!-- часть 1 фундамент -->
+    <!-- ЧАСТЬ 1. ФУНДАМЕНТ -->
     <div class="slide">
         <span class="tag">📡 ФУНДАМЕНТ · ЧАСТЬ 1</span>
         <h2>От физики до API: клиент-сервер, DNS, TCP и IP</h2>
         <div class="grid-2col">
             <div class="info-panel">
                 <strong>🔗 Клиент-сервер + DNS цепочка</strong>
-                <p style="margin-top: 0.6rem;">DNS → TCP handshake → TLS → HTTP-запрос.<br>Если сайт не открывается: <code>nslookup</code>, <code>telnet</code>, срок TLS, статус в логах.</p>
+                <p style="margin-top: 0.8rem;"><code>DNS → TCP handshake → TLS → HTTP-запрос</code>. Если сайт не открывается: <code>nslookup</code>, <code>telnet</code>, срок TLS, статус в логах.</p>
                 <p style="margin-top: 0.8rem;"><strong>TTL в DNS</strong> — ваш инструмент отказоустойчивости: снижаем TTL, ждём, меняем IP.</p>
             </div>
             <div class="info-panel">
@@ -266,6 +320,7 @@
         </div>
         <h3>⚖️ TCP vs UDP — выбор за бэкендером</h3>
         <p>REST API → TCP (надёжность), видео/голос → UDP. Но DNS на UDP критичен, а HTTP/3 (QUIC) уже работает поверх UDP для скорости.</p>
+        
         <h3>📌 HTTP методы — идемпотентность и безопасность</h3>
         <p><strong>GET</strong> — идемпотентный, кэшируемый, не меняет состояние.<br>
         <strong>POST</strong> — НЕ идемпотентный, но можно добавить <code>Idempotency-Key</code> (архитектурное решение).<br>
@@ -276,9 +331,9 @@
         </div>
     </div>
 
-    <!-- HTTP в деталях: статусы, безопасность, производительность -->
+    <!-- ЧАСТЬ 2. HTTP В ДЕТАЛЯХ (СТАТУСЫ, БЕЗОПАСНОСТЬ) -->
     <div class="slide">
-        <span class="tag">🔐 HTTP В ДЕТАЛЯХ · СТАТУСЫ, CORS, КЭШИРОВАНИЕ</span>
+        <span class="tag">🔐 HTTP В ДЕТАЛЯХ · СТАТУСЫ · CORS · КЭШИРОВАНИЕ</span>
         <h2>Коды ответов, которые меняют UX</h2>
         <div class="status-grid">
             <div class="status-card"><span class="status-code">201 Created</span><div class="status-desc">После POST → Location: URL ресурса</div><div class="status-note">Фронт не гадает, берёт новый URI.</div></div>
@@ -287,7 +342,10 @@
             <div class="status-card"><span class="status-code">400 Bad Request</span><div class="status-desc">Ошибка валидации</div><div class="status-note">Фронт показывает ошибку поля.</div></div>
             <div class="status-card"><span class="status-code">401 Unauthorized</span><div class="status-desc">Нет авторизации</div><div class="status-note">Редирект на логин.</div></div>
             <div class="status-card"><span class="status-code">429 Too Many Requests</span><div class="status-desc">Rate limiter сработал</div><div class="status-note">Фронт показывает таймер.</div></div>
+            <div class="status-card"><span class="status-code">403 Forbidden</span><div class="status-desc">Доступ запрещён (прав нет)</div><div class="status-note">Пользователь авторизован, но не может.</div></div>
+            <div class="status-card"><span class="status-code">500 / 502 / 503</span><div class="status-desc">Внутренняя ошибка / прокси не отвечает</div><div class="status-note">Фронт показывает общую ошибку, ретраи.</div></div>
         </div>
+
         <h3>🛡️ HTTPS, HSTS и шифрование</h3>
         <p>На бэкенде настраиваем TLS (сертификаты). <strong>HSTS</strong> заставляет браузер всегда использовать HTTPS. <br>Асимметричное шифрование (RSA) для обмена ключами, симметричное (AES) для данных — поэтому TLS handshake «дорогой».</p>
         
@@ -296,11 +354,10 @@
 
         <h3>⚡ Кэширование и сжатие</h3>
         <p><code>Cache-Control: max-age=3600</code> — час кэша.<br> <code>ETag</code> + <code>If-None-Match</code> → 304 Not Modified (экономия трафика).<br> <strong>Сжатие gzip/brotli</strong> обязательно проверить на сервере (Accept-Encoding).</p>
-        <p><strong>Basic Auth vs Bearer Token:</strong> Basic устарел (но бывает для внутренних сервисов), Bearer (JWT) не хранит сессию на сервере → сложнее отзыв. Используйте короткое время жизни + ревокация.</p>
-        <p><strong>Multipart/form-data:</strong> для загрузки файлов. Бэкенд парсит специальный boundary (не JSON).</p>
+        <p><strong>Basic Auth vs Bearer Token:</strong> Basic устарел, Bearer (JWT) не хранит сессию на сервере → сложнее отзыв. Используйте короткое время жизни + ревокация. <strong>Multipart/form-data:</strong> для загрузки файлов — бэкенд парсит boundary.</p>
     </div>
 
-    <!-- Продвинутые темы: HTTP/2, WebSocket, SSE, Reverse Proxy -->
+    <!-- ЧАСТЬ 3. ПРОДВИНУТЫЕ ТЕМЫ: HTTP/2, WS, SSE, REVERSE PROXY -->
     <div class="slide">
         <span class="tag">⚙️ ПРОДВИНУТЫЕ ТЕМЫ · HTTP/2 · WS · SSE · BALANCER</span>
         <h2>Производительность и real-time</h2>
@@ -324,7 +381,7 @@
         </div>
     </div>
 
-    <!-- безопасность и инфраструктура -->
+    <!-- БЕЗОПАСНОСТЬ И ИНФРАСТРУКТУРА -->
     <div class="slide">
         <span class="tag">🔒 БЕЗОПАСНОСТЬ · FIREWALL · VPN · КРИПТОГРАФИЯ</span>
         <h2>Firewall, NAT, VPN и симметричная/асимметричная криптография</h2>
@@ -335,7 +392,7 @@
         <p>В TLS handshake: асимметричное для аутентификации и обмена "pre-master secret", симметричное — для шифрования всех данных сеанса. Понимание помогает объяснить, почему сертификаты — критический элемент и почему самоподписанные не подходят для прода.</p>
     </div>
 
-    <!-- комплексный пример: дублирование POST /order -->
+    <!-- КОМПЛЕКСНЫЙ ПРИМЕР: дублирование POST /order -->
     <div class="slide">
         <span class="tag">🧠 СИСТЕМНОЕ МЫШЛЕНИЕ · ПРИМЕР ИЗ ИНТЕРВЬЮ</span>
         <h2>«Пользователь жалуется: POST /order выполняется дважды»</h2>
@@ -354,39 +411,39 @@
         </div>
     </div>
 
-    <!-- чек-лист для повторения перед интервью -->
+    <!-- ФИНАЛЬНЫЙ ЧЕК-ЛИСТ (10 пунктов, теперь в 2 колонки) -->
     <div class="slide">
         <span class="tag">✅ ФИНАЛЬНЫЙ ЧЕК-ЛИСТ</span>
         <h2>10 пунктов для уверенного ответа</h2>
         <div class="checklist">
-            <ul style="list-style-type: none; padding-left: 0;">
-                <li>📍 1. Расскажите путь URL: DNS → TCP handshake → TLS → HTTP-запрос.</li>
+            <ul>
+                <li>📍 1. Путь URL: DNS → TCP handshake → TLS → HTTP-запрос.</li>
                 <li>📍 2. Идемпотентность и защита от дублей: POST + Idempotency-Key.</li>
-                <li>📍 3. Назовите ключевые статусы: 200,201,400,401,403,404,429,500.</li>
-                <li>📍 4. Зачем <code>Cache-Control</code> и <code>ETag</code>? Управление кэшем и 304 Not Modified.</li>
-                <li>📍 5. Reverse proxy vs Load balancer: задачи и влияние на заголовки.</li>
-                <li>📍 6. Когда WebSocket (чат, игра), а когда SSE (лента, уведомления).</li>
-                <li>📍 7. CORS: preflight, заголовки, проксирование через бэкенд как решение.</li>
+                <li>📍 3. Ключевые статусы: 200,201,400,401,403,404,429,500.</li>
+                <li>📍 4. Зачем <code>Cache-Control</code> и <code>ETag</code>? Управление кэшем, 304.</li>
+                <li>📍 5. Reverse proxy vs Load balancer: задачи и заголовки.</li>
+                <li>📍 6. Когда WebSocket (чат), когда SSE (лента уведомлений).</li>
+                <li>📍 7. CORS: preflight, заголовки, проксирование через бэкенд.</li>
                 <li>📍 8. Разница HTTP/2 (мультиплексирование) и HTTP/3 (QUIC, UDP).</li>
-                <li>📍 9. Почему HTTPS важен даже без паролей? MITM, инъекции, доверие.</li>
-                <li>📍 10. Как NAT влияет на IP клиента? X-Forwarded-For и доверие прокси.</li>
+                <li>📍 9. Почему HTTPS важен даже без паролей? MITM, инъекции.</li>
+                <li>📍 10. Как NAT влияет на IP клиента? X-Forwarded-For.</li>
             </ul>
         </div>
-        <p style="margin-top: 1.2rem;">Остальные 30 вопросов — это детали, которые вы логически выведете, имея эту ментальную карту.</p>
+        <p style="margin-top: 1.2rem; font-size: 1rem;">Остальные 30 вопросов — это детали, которые вы логически выведете, имея эту ментальную карту.</p>
         <hr>
-        <p style="font-size: 0.9rem; color:#3b5c7a;"><strong>🎯 Цель лекции:</strong> не заучить ответы, а выстроить карту: DNS → TCP → TLS → HTTP → статусы → заголовки → кэши → CDN → балансировщик → ваш бэкенд. Рассуждайте, а не заучивайте.</p>
+        <p style="font-size: 1rem; color:#2c6c96;"><strong>🎯 Цель лекции:</strong> не заучить ответы, а выстроить карту: DNS → TCP → TLS → HTTP → статусы → заголовки → кэши → CDN → балансировщик → ваш бэкенд. Рассуждайте, а не заучивайте.</p>
     </div>
 
-    <!-- заключительный акцент, как слайд Google Design -->
-    <div class="slide" style="background: linear-gradient(105deg, #fefefe 0%, #f5f9ff 100%);">
-        <span class="tag">✨ ГОТОВО К ИНТЕРВЬЮ</span>
+    <!-- ЗАКЛЮЧЕНИЕ С АКЦЕНТОМ GOOGLE DESIGN -->
+    <div class="slide" style="background: linear-gradient(115deg, #ffffff 0%, #f7faff 100%);">
+        <span class="tag">✨ ГОТОВО К ИНТЕРВЬЮ · GOOGLE SLIDES STYLE</span>
         <h2 style="background: none;">Когда карта сложилась в голове</h2>
-        <p>Вы сможете диагностировать ошибку, спроектировать API и объяснить фронту, зачем нужен <strong>Idempotency-Key</strong>. Эта лекция — синтез 40 вопросов в единый системный паттерн. Каждый заголовок, каждый код ответа и балансировщик — это точка на карте.</p>
-        <div class="quote-note" style="background:#eef2fe; border-left-color:#2b7e9e; margin-top: 1.2rem;">
-            💎 Дизайн в стиле Google Slides: чистые цвета, насыщенная белизна, акценты синим и зелёным, крупный заголовочный набор, идеальный ритм. «Лучшие дизайнеры Google» создали этот документ для бэкенд-инженеров.
+        <p style="font-size: 1.1rem;">Вы сможете диагностировать ошибку, спроектировать API и объяснить фронту, зачем нужен <strong>Idempotency-Key</strong>. Эта лекция — синтез 40 вопросов в единый системный паттерн. Каждый заголовок, каждый код ответа и балансировщик — это точка на карте.</p>
+        <div class="quote-note" style="background:#eef2fe; border-left-color:#2b7e9e; margin-top: 1.4rem;">
+            💎 Дизайн в стиле Google Slides: чистые цвета, насыщенная белизна, акценты синим и зелёным, крупный заголовочный набор, идеальный ритм. Максимальная ширина для полного погружения — «больше, чем просто лекция».
         </div>
-        <p style="margin-top: 1.2rem;">🔁 Повторите чек-лист за 15 минут до интервью — и ни один вопрос про сети и HTTP не застанет врасплох.</p>
-        <div class="footer-note" style="border: none; margin-top: 0.8rem; text-align: left; padding:0;">Лекция: «Сети и HTTP для собеседования по бэкенду — системная связка» — структурирована, переосмыслена и упакована в чистый визуальный язык.</div>
+        <p style="margin-top: 1.5rem;">🔁 Повторите чек-лист за 15 минут до интервью — и ни один вопрос про сети и HTTP не застанет врасплох.</p>
+        <div class="footer-note" style="border: none; margin-top: 1.2rem; text-align: left; padding:0;">Лекция: «Сети и HTTP для собеседования по бэкенду — системная связка» — структурирована, переосмыслена и упакована в чистый визуальный язык.</div>
     </div>
 </div>
 </body>
